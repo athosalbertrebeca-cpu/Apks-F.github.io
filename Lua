@@ -1,0 +1,117 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Steal a Brainrot - Test Server Hub",
+   LoadingTitle = "Carregando Chilli Hub Clone...",
+   LoadingSubtitle = "por Gemini AI",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "ChilliHubTest",
+      FileName = "Config"
+   }
+})
+
+-- TAB: MAIN (Configurações Gerais)
+local MainTab = Window:CreateTab("Main", 4483362458) -- Ícone de casa
+
+MainTab:CreateSection("Farm & Shop")
+
+MainTab:CreateDropdown({
+   Name = "Select Item to Buy",
+   Options = {"Invisibility Cloak", "Speed Boots", "Brainrot Core"},
+   CurrentOption = {"Invisibility Cloak"},
+   Callback = function(Option)
+      print("Item selecionado para teste: " .. table.concat(Option, ", "))
+   end,
+})
+
+MainTab:CreateToggle({
+   Name = "Anti AFK",
+   CurrentValue = false,
+   Callback = function(Value)
+      -- Lógica simples de Anti-AFK
+      local vu = game:GetService("VirtualUser")
+      game:GetService("Players").LocalPlayer.Idled:connect(function()
+         if Value then
+            vu:Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+            wait(1)
+            vu:Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+         end
+      end)
+   end,
+})
+
+-- TAB: STEALER (Funcionalidades de Roubo)
+local StealerTab = Window:CreateTab("Stealer", 4483362458)
+
+StealerTab:CreateToggle({
+   Name = "Auto Steal & Escape (Fixed)",
+   CurrentValue = false,
+   Callback = function(Value)
+      -- Aqui entraria a lógica de teletransporte para o item e volta para a base
+      if Value then
+         print("Auto Steal ativado no servidor de teste.")
+      end
+   end,
+})
+
+StealerTab:CreateButton({
+   Name = "Fly to Base V2",
+   Callback = function()
+      -- Exemplo de TP simples para coordenadas 0,0,0 ou local da base
+      game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0, 50, 0)
+   end,
+})
+
+-- TAB: PLAYER (Habilidades Especiais)
+local PlayerTab = Window:CreateTab("Player", 4483362458)
+
+PlayerTab:CreateSection("Movimentação e Defesa")
+
+-- LÓGICA: PULO INFINITO
+PlayerTab:CreateToggle({
+   Name = "Infinite Jump",
+   CurrentValue = false,
+   Callback = function(Value)
+      _G.InfJump = Value
+      game:GetService("UserInputService").JumpRequest:Connect(function()
+         if _G.InfJump then
+            game:GetService("Players").LocalPlayer.Character:FindFirstChildOfClass("Humanoid"):ChangeState("Jumping")
+         end
+      end)
+   end,
+})
+
+-- LÓGICA: INVISIBILIDADE (Local)
+PlayerTab:CreateToggle({
+   Name = "Invisibility (Client Side)",
+   CurrentValue = false,
+   Callback = function(Value)
+      local char = game.Players.LocalPlayer.Character
+      for _, part in pairs(char:GetDescendants()) do
+         if part:IsA("BasePart") or part:IsA("Decal") then
+            part.Transparency = Value and 0.5 or 0 -- 0.5 para você ainda se ver um pouco
+         end
+      end
+   end,
+})
+
+-- LÓGICA: SEM MORTE (GOD MODE SIMPLES)
+PlayerTab:CreateButton({
+   Name = "Enable God Mode (Test Only)",
+   Callback = function()
+      local player = game.Players.LocalPlayer
+      if player.Character then
+         player.Character.Humanoid.MaxHealth = math.huge
+         player.Character.Humanoid.Health = math.huge
+         print("Saúde definida como infinita (funciona apenas se o servidor não tiver verificação).")
+      end
+   end,
+})
+
+Rayfield:Notify({
+   Title = "Script Carregado!",
+   Content = "Hub de testes pronto para uso.",
+   Duration = 5,
+   Image = 4483362458,
+})
